@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SecurePass - Generate secure passwords and check password strength locally in your browser.">
+  <meta name="theme-color" content="#f4a6c1">
+  <title>SecurePass | Password Security Tool</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+  <a href="#home" class="logo">Secure<span>Pass.</span></a>
+
+  <nav class="nav">
+    <a href="#home">Home</a>
+    <a href="#generator">Generator</a>
+    <a href="#checker">Checker</a>
+    <a href="#policy">Password Policy</a>
+  </nav>
+
+  <button id="themeBtn" class="theme-btn" type="button"
+    aria-label="Toggle dark theme">🌙</button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <p class="tagline">YOUR PERSONAL PASSWORD SECURITY TOOL</p>
+    <h1>Create Strong Passwords.<br><span>Stay Secure.</span></h1>
+    <p>Generate secure passwords and check their strength easily.</p>
+    <div class="hero-buttons">
+      <a href="#generator" class="btn">Generate Password</a>
+      <a href="#checker" class="btn secondary">Check Password</a>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <span>🔒</span>
+    <div>
+      <strong>Your privacy matters</strong>
+      <p>Passwords are processed locally in your browser.
+        We never store or transmit your passwords.</p>
+    </div>
+  </section>
+
+  <section class="section" id="generator">
+    <div class="section-heading">
+      <p class="tagline">PASSWORD GENERATOR</p>
+      <h2>Create a Strong Password</h2>
+      <p>Customize your password settings below.</p>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="passwordPanel">Password</button>
+        <button class="tab" data-tab="phrasePanel">Passphrase</button>
+      </div>
+
+      <div id="passwordPanel" class="tab-panel">
+        <label for="length">Password Length:
+          <strong id="lengthValue">16</strong>
+        </label>
+        <input type="range" id="length" min="8" max="64" value="16">
+
+        <div class="option-grid">
+          <label><input type="checkbox" id="lower" checked> Lowercase (a-z)</label>
+          <label><input type="checkbox" id="upper" checked> Uppercase (A-Z)</label>
+          <label><input type="checkbox" id="numbers" checked> Numbers (0-9)</label>
+          <label><input type="checkbox" id="symbols" checked> Symbols (!@#)</label>
+        </div>
+
+        <label class="check-option">
+          <input type="checkbox" id="similar" checked>
+          Exclude similar characters (0, O, 1, l)
+        </label>
+      </div>
+
+      <div id="phrasePanel" class="tab-panel hidden">
+        <label for="wordCount">Number of words</label>
+        <select id="wordCount">
+          <option value="4">4 Words</option>
+          <option value="5">5 Words</option>
+          <option value="6">6 Words</option>
+        </select>
+
+        <label for="separator">Word separator</label>
+        <select id="separator">
+          <option value="-">Hyphen (-)</option>
+          <option value=".">Dot (.)</option>
+          <option value="_">Underscore (_)</option>
+        </select>
+
+        <p class="hint">Passphrases use a local word list and secure random selection.</p>
+      </div>
+
+      <div class="quantity-row">
+        <label for="quantity">Number of passwords</label>
+        <input type="number" id="quantity" min="1" max="20" value="5">
+      </div>
+
+      <button id="generateBtn" class="btn full">Generate Passwords</button>
+      <p id="generatorError" class="error" role="alert"></p>
+
+      <div id="outputArea" class="output-area hidden">
+        <div class="output-heading">
+          <h3>Generated Passwords</h3>
+          <div>
+            <button id="copyAllBtn" class="small-btn">Copy All</button>
+            <button id="downloadBtn" class="small-btn">Download TXT</button>
+            <button id="printBtn" class="small-btn">Print Card</button>
+          </div>
+        </div>
+        <div id="passwordList"></div>
+        <p class="hint">Passwords are shown only for this session.
+          Copy or download them only if you choose to.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="checker">
+    <div class="section-heading">
+      <p class="tagline">PASSWORD CHECKER</p>
+      <h2>Check Your Password Strength</h2>
+      <p>Enter a password to receive an approximate strength assessment.</p>
+    </div>
+
+    <div class="card">
+      <label for="checkPassword">Enter Password</label>
+      <div class="password-input">
+        <input type="password" id="checkPassword"
+          placeholder="Enter your password" autocomplete="off">
+        <button id="showPassword" class="small-btn" type="button">Show</button>
+      </div>
+
+      <button id="checkBtn" class="btn full">Check Strength</button>
+      <p id="checkerError" class="error" role="alert"></p>
+
+      <div id="checkResult" class="result hidden">
+        <div class="result-heading">
+          <h3>Strength Result</h3>
+          <strong id="strengthLabel" aria-live="polite">Not checked</strong>
+        </div>
+
+        <div class="meter">
+          <div id="strengthBar"></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span>Estimated entropy</span>
+            <strong id="entropyValue">-</strong>
+          </div>
+          <div class="stat">
+            <span>Estimated crack time</span>
+            <strong id="crackValue">-</strong>
+          </div>
+        </div>
+
+        <h3>Score Breakdown</h3>
+        <ul id="breakdown"></ul>
+
+        <h3>How to Improve</h3>
+        <ul id="advice"></ul>
+
+        <p class="hint">
+          This is a heuristic estimate, not a guarantee or a real password
+          cracking test. No leaked-password database is checked.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="policy">
+    <div class="section-heading">
+      <p class="tagline">LEARN SECURITY</p>
+      <h2>Password Policy Guide</h2>
+      <p>Learn how to create and protect strong passwords.</p>
+    </div>
+
+    <div class="policy-grid">
+      <article class="policy-card">
+        <h3>🔐 Use Long Passwords</h3>
+        <p>Use long, unique passwords. Longer random passwords
+          generally provide more possible combinations.</p>
+      </article>
+      <article class="policy-card">
+        <h3>🚫 Avoid Common Words</h3>
+        <p>Avoid names, birthdays, common passwords and predictable patterns.</p>
+      </article>
+      <article class="policy-card">
+        <h3>🔄 Never Reuse Passwords</h3>
+        <p>Use a different password for every important account.</p>
+      </article>
+      <article class="policy-card">
+        <h3>🧠 Try Passphrases</h3>
+        <p>Multiple randomly selected words can make memorable passphrases.</p>
+      </article>
+      <article class="policy-card">
+        <h3>🛡️ Use a Password Manager</h3>
+        <p>A trusted password manager can help you manage unique passwords.</p>
+      </article>
+      <article class="policy-card">
+        <h3>🔑 Enable MFA</h3>
+        <p>Multi-factor authentication adds another layer of account protection.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section about">
+    <h2>About SecurePass</h2>
+    <p>SecurePass is a browser-based password security tool built
+      using HTML5, CSS3 and vanilla JavaScript.</p>
+    <p>It uses the Web Crypto API for secure random generation.
+      It does not connect to a server or store passwords.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 SecurePass. Built for learning and security awareness.</p>
+  <p>Passwords never leave your browser.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
